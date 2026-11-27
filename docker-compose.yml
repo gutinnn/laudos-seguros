@@ -1,0 +1,16 @@
+services:
+  servidor:
+    build: .
+    cap_add: [NET_ADMIN, NET_RAW]   # necessario para iptables e tcpdump
+    command: sh iniciar.sh
+    volumes: ["./certs:/app/certs", "./dados:/app/dados", "./iniciar.sh:/app/iniciar.sh"]
+    networks: { rede: { ipv4_address: 172.28.0.10 } }
+  cliente:
+    build: .
+    command: sleep infinity
+    environment: { HOST: servidor }
+    volumes: ["./certs/servidor.crt:/app/certs/servidor.crt:ro"]
+    networks: { rede: { ipv4_address: 172.28.0.20 } }
+networks:
+  rede:
+    ipam: { config: [{ subnet: 172.28.0.0/24 }] }

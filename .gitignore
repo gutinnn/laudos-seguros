@@ -1,0 +1,6 @@
+certs/*
+dados/*
+*.pcap
+baixado_*
+__pycache__/
+evidencias.txt
