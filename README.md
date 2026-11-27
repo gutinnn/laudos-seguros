@@ -3,7 +3,8 @@
 Dois conteineres: servidor (172.28.0.10:8443) e cliente (172.28.0.20).
 
 ## Executar
-    docker compose up -d --build
+    docker compose up -d --build servidor
+    docker compose up -d --build cliente
     docker compose exec servidor python usuarios.py ana medico
     docker compose exec servidor python usuarios.py bia recepcao
     docker compose exec cliente sh
